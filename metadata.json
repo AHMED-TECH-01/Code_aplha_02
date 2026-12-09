@@ -1,0 +1,8 @@
+{
+  "name": "Meridian — CodeAlpha Project Management",
+  "description": "Multi-user collaborative project management platform with workspaces, role-based access control, interactive Kanban boards, real-time updates, and 3D spatial sprint topology.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

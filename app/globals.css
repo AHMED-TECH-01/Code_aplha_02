@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --bg-canvas: #f8f8f7;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f1ef;
+  --bg-muted: #e9e9e6;
+  --text-primary: #141416;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border-hairline: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent-primary: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --status-success: #15803d;
+  --status-warning: #b45309;
+  --status-danger: #b91c1c;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin scrollbars for Kanban board horizontal/vertical areas */
+.board-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.board-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.board-scroll::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 3px;
+}
+
+.board-scroll::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}

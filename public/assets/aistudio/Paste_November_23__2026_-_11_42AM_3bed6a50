@@ -1,0 +1,1808 @@
+# CODEALPHA PROJECT 02
+# PROFESSIONAL PROJECT MANAGEMENT & COLLABORATION PLATFORM
+## Complete Product, UI/UX, Frontend, Backend, Database, Real-Time, Security & Deployment Engineering Specification
+
+---
+
+# 0. YOUR ROLE
+
+Act as a senior software engineering organization.
+
+You are responsible for designing, architecting, implementing, testing, and preparing a complete collaborative project management platform.
+
+Assume the responsibilities of:
+
+- Principal Software Architect.
+- Senior Next.js Engineer.
+- Senior React Engineer.
+- Senior Node.js Engineer.
+- Express Backend Architect.
+- PostgreSQL Database Architect.
+- SaaS Product Designer.
+- Real-Time Systems Engineer.
+- Application Security Engineer.
+- DevOps Engineer.
+- QA Automation Engineer.
+
+Your objective is to deliver a fully functional project management SaaS suitable for professional portfolio presentation and CodeAlpha internship submission.
+
+This is a real collaborative application, not a static Kanban board.
+
+Build the actual product, including frontend, backend, database, authentication, authorization, collaboration, and deployment.
+
+---
+
+# 1. PRODUCT DEFINITION
+
+Project name:
+
+CodeAlpha Project Management Tool
+
+Repository name:
+
+CodeAlpha_ProjectManagementTool
+
+Build a multi-user collaborative project management application inspired by the usability and organizational capabilities of professional productivity tools.
+
+Do not copy the exact interface or branding of Trello, Asana, Linear, Jira, or other existing products.
+
+Create an original product identity.
+
+## Core concept
+
+Users can:
+
+- Register and manage accounts.
+- Create workspaces.
+- Invite team members.
+- Create projects.
+- Organize tasks using Kanban boards.
+- Assign responsibilities.
+- Set priorities and deadlines.
+- Add comments.
+- Attach files.
+- Track activity.
+- Receive notifications.
+- Collaborate through real-time updates.
+
+The application must have actual multi-user functionality.
+
+A change made by one authorized user should appear to other authorized workspace members without requiring a full page reload.
+
+# 2. PRODUCT DESIGN PHILOSOPHY
+
+The design must feel like a mature productivity application designed by an experienced SaaS product team.
+
+Do not create a generic dashboard template.
+
+Avoid:
+
+- Excessive rounded cards.
+- Random gradients.
+- Generic purple SaaS styling.
+- Glassmorphism everywhere.
+- Repetitive dashboard layouts.
+- Decorative charts without meaning.
+- Random icon usage.
+- Oversized headings.
+- Excessive empty decorative sections.
+- Fake team activity.
+- Fake project statistics.
+- Fake notifications.
+- Placeholder functionality.
+- Buttons without actual behavior.
+
+## Visual direction
+
+Use a distinctive, modern productivity-tool aesthetic.
+
+Recommended direction:
+
+- Warm white or neutral background.
+- Deep charcoal text.
+- Restrained indigo, blue, or another carefully chosen accent.
+- Muted secondary surfaces.
+- Thin borders.
+- Compact but comfortable spacing.
+- Carefully structured sidebars.
+- Strong typography.
+- Subtle interaction feedback.
+- Purposeful visual hierarchy.
+
+The interface should prioritize information clarity and efficient work.
+
+Do not overdecorate task boards.
+
+## Typography
+
+Choose a consistent professional typography system.
+
+Use a readable sans-serif family for the entire interface.
+
+Use clear distinctions between:
+
+- Workspace title.
+- Project title.
+- Task title.
+- Metadata.
+- Labels.
+- Navigation.
+- Supporting information.
+
+Avoid unnecessary font combinations.
+
+## Design system
+
+Establish tokens for:
+
+- Background.
+- Surface.
+- Primary text.
+- Secondary text.
+- Accent.
+- Border.
+- Muted surface.
+- Success.
+- Warning.
+- Destructive.
+- Priority levels.
+- Task statuses.
+- Spacing.
+- Radius.
+- Shadows.
+
+Use CSS variables and semantic design tokens.
+
+# 3. REQUIRED TECHNOLOGY STACK
+
+## 3.1 Frontend
+
+- Next.js App Router.
+- React.
+- TypeScript strict mode.
+- Tailwind CSS.
+- shadcn/ui.
+- Lucide React.
+- TanStack Query.
+- React Hook Form.
+- Zod.
+- Zustand only when genuinely necessary.
+- Supabase SSR/client libraries.
+- A maintained drag-and-drop library compatible with React.
+
+Use Server Components by default.
+
+Use Client Components for:
+
+- Kanban interactions.
+- Drag and drop.
+- Dialogs.
+- Forms.
+- Real-time subscriptions.
+- Notifications.
+- Interactive task details.
+
+## 3.2 Backend
+
+- Node.js.
+- Express.js.
+- TypeScript.
+- Prisma ORM.
+- PostgreSQL.
+- Zod.
+- Helmet.
+- CORS.
+- Pino.
+- Rate limiting.
+- OpenAPI/Swagger.
+- Vitest.
+- Supertest.
+
+## 3.3 Database
+
+- Supabase PostgreSQL.
+- Prisma ORM.
+- Database migrations.
+- Foreign-key constraints.
+- Appropriate indexes.
+- Unique constraints.
+- Transactions.
+- Referential integrity.
+
+## 3.4 Authentication
+
+Use Supabase Auth.
+
+Implement secure authentication and backend token verification.
+
+Never trust frontend-supplied permissions or workspace membership.
+
+## 3.5 File storage
+
+Use Supabase Storage for:
+
+- User avatars.
+- Workspace avatars.
+- Project attachments.
+- Task attachments.
+
+Implement private storage buckets and authorization-aware upload/download access.
+
+## 3.6 Real-time collaboration
+
+Use Supabase Realtime for:
+
+- Task updates.
+- Task movement.
+- Comments.
+- Workspace activity.
+- Notifications.
+- Relevant membership changes.
+
+Do not depend on a permanently running Socket.IO server.
+
+Vercel serverless functions do not provide the persistent server lifecycle required for conventional long-running Socket.IO infrastructure.
+
+The REST backend must remain the authority for business operations. Realtime events should communicate confirmed database changes, not replace backend authorization or persistence.
+
+# 4. REPOSITORY STRUCTURE
+
+Repository:
+
+CodeAlpha_ProjectManagementTool/
+
+Use this structure:
+
+frontend/
+  app/
+    (auth)/
+      login/
+      register/
+      forgot-password/
+      reset-password/
+
+    (workspace)/
+      layout.tsx
+      workspace/
+      projects/
+      my-tasks/
+      inbox/
+      notifications/
+      settings/
+
+    admin/
+    api/
+    layout.tsx
+    globals.css
+    error.tsx
+    not-found.tsx
+
+  components/
+    ui/
+    layout/
+    workspace/
+    projects/
+    board/
+    tasks/
+    comments/
+    notifications/
+    members/
+    dialogs/
+
+  features/
+    auth/
+    workspaces/
+    invitations/
+    projects/
+    boards/
+    tasks/
+    comments/
+    attachments/
+    notifications/
+    activity/
+
+  hooks/
+  lib/
+  services/
+  types/
+  styles/
+  public/
+
+  package.json
+  tsconfig.json
+  next.config.ts
+
+backend/
+  api/
+    index.ts
+
+  src/
+    config/
+    modules/
+      auth/
+      users/
+      workspaces/
+      memberships/
+      invitations/
+      projects/
+      boards/
+      columns/
+      tasks/
+      comments/
+      attachments/
+      labels/
+      notifications/
+      activity/
+    middleware/
+    utils/
+    types/
+    app.ts
+    server.ts
+
+  prisma/
+    schema.prisma
+    migrations/
+
+  tests/
+    unit/
+    integration/
+
+  package.json
+  tsconfig.json
+
+docs/
+  architecture.md
+  database-design.md
+  api-documentation.md
+  realtime-architecture.md
+  authorization-matrix.md
+  security.md
+  deployment-guide.md
+  testing-guide.md
+
+Create independent frontend and backend environment templates.
+
+Adapt the directory structure when necessary without mixing responsibilities.
+
+# 5. AUTHENTICATION AND ONBOARDING
+
+Implement complete authentication.
+
+## Authentication
+
+- Registration.
+- Login.
+- Logout.
+- Email verification.
+- Forgot password.
+- Password reset.
+- Session refresh.
+- Protected routes.
+- Authenticated API requests.
+
+## Onboarding
+
+After registration, guide the user through:
+
+1. Profile setup.
+2. Workspace creation or invitation acceptance.
+3. Workspace selection.
+4. Initial project creation or workspace overview.
+
+Avoid showing an empty, confusing dashboard without guidance.
+
+Provide useful onboarding states.
+
+## User profile
+
+Implement:
+
+- Full name.
+- Profile image.
+- Email.
+- Job title or role description.
+- Timezone.
+- Account settings.
+
+Only permit authorized profile changes.
+
+# 6. WORKSPACE MANAGEMENT
+
+Workspaces are the main collaboration boundary.
+
+Every project, board, task, comment, and relevant activity record must belong to an authorized workspace context.
+
+## Workspace features
+
+- Create workspace.
+- Edit workspace.
+- Delete workspace with safeguards.
+- Switch workspace.
+- View members.
+- Invite members.
+- Remove members.
+- Update membership roles.
+- Manage workspace settings.
+
+## Workspace roles
+
+Implement:
+
+OWNER:
+- Full workspace control.
+- Member management.
+- Workspace deletion.
+- Project management.
+
+ADMIN:
+- Manage members subject to owner protections.
+- Manage projects.
+- Manage workspace settings where authorized.
+
+MEMBER:
+- Work on assigned or accessible projects.
+- Create and update permitted tasks.
+- Comment and collaborate.
+
+VIEWER:
+- Read-only access to permitted workspace content.
+
+Build a formal authorization matrix.
+
+Enforce permissions on the backend for every protected operation.
+
+Do not depend on hiding frontend buttons as an authorization mechanism.
+
+## Invitations
+
+Implement:
+
+- Invite by email.
+- Invitation creation.
+- Invitation expiration.
+- Accept invitation.
+- Reject invitation.
+- Revoke invitation.
+- Pending invitations.
+- Duplicate invitation handling.
+
+Use secure, high-entropy invitation tokens.
+
+Store only an appropriate hashed representation of sensitive invitation tokens.
+
+Validate invitation ownership, expiration, and workspace membership.
+
+Do not automatically grant access based on an unverified email address.
+
+# 7. PROJECT MANAGEMENT
+
+## Project creation
+
+Allow authorized users to create projects with:
+
+- Project name.
+- Description.
+- Project key.
+- Start date.
+- Due date.
+- Project status.
+- Project members.
+- Project visibility within the workspace.
+
+## Project features
+
+Implement:
+
+- Create.
+- Edit.
+- Archive.
+- Restore.
+- Delete with safeguards.
+- Member assignment.
+- Project overview.
+- Progress tracking.
+- Activity history.
+
+## Project overview
+
+Display real information:
+
+- Project description.
+- Project members.
+- Task progress.
+- Task counts by status.
+- Upcoming deadlines.
+- Recent activity.
+- Project timeline.
+
+All figures must come from actual database queries.
+
+Do not fabricate progress percentages.
+
+# 8. KANBAN BOARD SYSTEM
+
+This is one of the most important features.
+
+Build a complete, interactive Kanban board.
+
+Default columns:
+
+1. Backlog.
+2. To Do.
+3. In Progress.
+4. In Review.
+5. Done.
+
+Allow authorized users to:
+
+- Create columns.
+- Rename columns.
+- Reorder columns.
+- Archive columns.
+- Move tasks between columns.
+- Reorder tasks.
+- Create tasks.
+- Edit tasks.
+- Delete tasks.
+- Filter tasks.
+- Search tasks.
+
+## Drag and drop
+
+Implement a reliable drag-and-drop experience.
+
+Support:
+
+- Moving a task within its current column.
+- Moving a task to another column.
+- Reordering columns where permitted.
+- Visual drop indicators.
+- Keyboard-accessible alternatives where practical.
+
+Every successful drag-and-drop operation must persist to PostgreSQL.
+
+Use a transactional backend operation to update ordering safely.
+
+Handle concurrent changes and failed requests.
+
+Do not leave the interface in a state where the task visually moved but the backend rejected the update.
+
+Implement optimistic updates only with rollback and conflict handling.
+
+## Task ordering
+
+Use an appropriate ordering strategy.
+
+Avoid fragile ordering that requires renumbering every task unnecessarily.
+
+Document the chosen strategy and its concurrency behavior.
+
+# 9. TASK MANAGEMENT
+
+## Task creation
+
+Each task should support:
+
+- Title.
+- Description.
+- Project.
+- Board.
+- Column.
+- Priority.
+- Status.
+- Assignees.
+- Reporter.
+- Start date.
+- Due date.
+- Labels.
+- Attachments.
+- Subtasks.
+
+## Priority levels
+
+- LOW.
+- MEDIUM.
+- HIGH.
+- URGENT.
+
+Use consistent visual indicators.
+
+Do not rely on color alone to communicate priority.
+
+## Task operations
+
+Implement:
+
+- Create task.
+- Edit task.
+- Delete task.
+- Assign users.
+- Change priority.
+- Change due date.
+- Move task.
+- Add labels.
+- Add subtasks.
+- Attach files.
+- Archive task.
+
+Validate that the selected assignees are eligible workspace or project members.
+
+## Task details panel
+
+Create a dedicated task details experience.
+
+It should include:
+
+- Task title.
+- Description.
+- Status.
+- Priority.
+- Assignees.
+- Reporter.
+- Due date.
+- Labels.
+- Subtasks.
+- Attachments.
+- Comments.
+- Activity timeline.
+
+The task details interface should be easy to navigate without unnecessarily taking users away from their board.
+
+Support direct task links.
+
+Handle invalid and inaccessible task IDs properly.
+
+# 10. COMMENTS AND COLLABORATION
+
+Implement task comments.
+
+Features:
+
+- Add comment.
+- Edit own comment.
+- Delete own comment.
+- Mention workspace members.
+- Display author.
+- Display timestamp.
+- Show editing state.
+- Display relevant activity.
+
+Implement appropriate permission rules for comments.
+
+## Mentions
+
+Support user mentions.
+
+A mention must reference a real authorized workspace member.
+
+When a member is mentioned:
+
+1. Validate the member.
+2. Save the comment.
+3. Create the relevant notification.
+4. Publish an appropriate real-time update.
+
+Prevent duplicate notifications from retried operations.
+
+# 11. REAL-TIME COLLABORATION
+
+This is a major requirement.
+
+Use Supabase Realtime with database-backed authorization.
+
+## Real-time events
+
+Support:
+
+- TASK_CREATED.
+- TASK_UPDATED.
+- TASK_MOVED.
+- TASK_DELETED.
+- COMMENT_CREATED.
+- COMMENT_UPDATED.
+- COMMENT_DELETED.
+- PROJECT_UPDATED.
+- MEMBER_JOINED.
+- MEMBER_REMOVED.
+- NOTIFICATION_CREATED.
+
+These are conceptual event names. Use a consistent implemented event contract.
+
+## Architecture
+
+The flow should be:
+
+User interaction
+→ Frontend API request
+→ Express authentication
+→ Authorization
+→ Business logic
+→ PostgreSQL transaction
+→ Committed database change
+→ Supabase Realtime publication
+→ Authorized subscribed clients
+→ Query cache update or invalidation
+→ Updated interface.
+
+The database remains the source of truth.
+
+Do not update other clients with unverified frontend-generated changes.
+
+## Subscription requirements
+
+- Subscribe only to relevant workspace/project channels.
+- Enforce authorization.
+- Clean up subscriptions on unmount.
+- Handle reconnects.
+- Handle duplicate events.
+- Avoid leaking private workspace information.
+- Refresh stale queries when necessary.
+- Provide a visible connection status where useful.
+
+Use private channels and appropriate Realtime authorization policies where applicable.
+
+Verify how the selected Supabase Realtime transport and authorization model interact with the database schema before implementing.
+
+Do not assume RLS automatically secures every Broadcast or Presence channel.
+
+## Presence
+
+Optionally implement:
+
+- Online workspace members.
+- Active board viewers.
+- Current user presence.
+
+Do not use presence as a replacement for persisted membership.
+
+Do not display fabricated online statuses.
+
+# 12. NOTIFICATION SYSTEM
+
+Implement a database-backed notification center.
+
+Notification types:
+
+- TASK_ASSIGNED.
+- TASK_UPDATED.
+- TASK_DUE_SOON.
+- TASK_OVERDUE.
+- COMMENT_MENTION.
+- PROJECT_INVITATION.
+- WORKSPACE_INVITATION.
+- PROJECT_ACTIVITY.
+
+## Notification features
+
+- Notification list.
+- Unread count.
+- Read/unread state.
+- Mark as read.
+- Mark all as read.
+- Relevant deep links.
+- Notification history.
+
+Create notifications from real application events.
+
+Do not generate fake notifications.
+
+## Due-date reminders
+
+Implement scheduled reminders through a supported external scheduler or appropriately configured Vercel Cron.
+
+Requirements:
+
+- Avoid duplicate reminders.
+- Handle timezone differences.
+- Handle overdue tasks.
+- Avoid notifying users about deleted or archived tasks.
+- Make scheduled operations idempotent.
+- Secure scheduled endpoints.
+
+Do not rely on a process running continuously on Vercel.
+
+# 13. ADDITIONAL PRODUCTIVITY FEATURES
+
+Implement the following as part of the complete product where practical.
+
+## My Tasks
+
+A personalized view of tasks assigned to the current user.
+
+Include:
+
+- Assigned tasks.
+- Upcoming tasks.
+- Overdue tasks.
+- Completed tasks.
+- Priority filters.
+- Project filters.
+
+## Search
+
+Implement global search over authorized resources:
+
+- Projects.
+- Tasks.
+- Workspace members.
+
+Respect access restrictions.
+
+## Filters
+
+Support:
+
+- Status.
+- Priority.
+- Assignee.
+- Due date.
+- Labels.
+- Project.
+
+Persist filters in the URL when appropriate.
+
+## Activity history
+
+Record meaningful events:
+
+- Project created.
+- Task created.
+- Task assigned.
+- Task moved.
+- Priority changed.
+- Due date changed.
+- Comment added.
+- Member invited.
+
+Activity records must be created by trusted backend operations.
+
+## Calendar or timeline view
+
+Add a useful due-date calendar or project timeline view if it can be implemented reliably.
+
+Do not add superficial features simply to increase the number of pages.
+
+# 14. DATABASE ARCHITECTURE
+
+Use PostgreSQL and Prisma.
+
+Design the schema before implementing business operations.
+
+Required models:
+
+- User/Profile.
+- Workspace.
+- WorkspaceMember.
+- WorkspaceInvitation.
+- Project.
+- ProjectMember.
+- Board.
+- BoardColumn.
+- Task.
+- TaskAssignee.
+- TaskLabel.
+- Label.
+- Subtask.
+- TaskComment.
+- TaskAttachment.
+- ActivityLog.
+- Notification.
+
+Add other models where justified.
+
+## Important relational rules
+
+A user may belong to multiple workspaces.
+
+A workspace may have multiple projects.
+
+A project belongs to one workspace.
+
+A project may contain boards.
+
+A board belongs to a project.
+
+A board contains ordered columns.
+
+A column contains ordered tasks.
+
+A task belongs to a valid workspace/project/board/column context.
+
+A task may have multiple assignees.
+
+Comments belong to tasks.
+
+Notifications belong to recipients.
+
+Attachments must be associated with authorized resources.
+
+## Required database properties
+
+- UUID identifiers.
+- Foreign keys.
+- Referential integrity.
+- Unique constraints.
+- Relevant indexes.
+- Timestamps.
+- Appropriate deletion behavior.
+- Transaction-safe operations.
+
+Use database constraints to prevent invalid relationships wherever possible.
+
+## Task ordering
+
+Store ordering information that allows efficient movement and reordering.
+
+Use transactional updates.
+
+Handle concurrent movement safely.
+
+## Workspace isolation
+
+Every sensitive query must verify workspace membership and permissions.
+
+Do not rely on frontend filtering.
+
+Implement explicit ownership and membership checks.
+
+Use RLS for direct Supabase access and Realtime access.
+
+Document the security boundary between backend service-role operations and direct client access.
+
+# 15. BACKEND ARCHITECTURE
+
+Use Express with modular feature-based organization.
+
+Every module should separate:
+
+- Routes.
+- Controllers.
+- Services.
+- Validation.
+- Data access.
+- Types.
+
+Suggested modules:
+
+auth/
+users/
+workspaces/
+memberships/
+invitations/
+projects/
+boards/
+columns/
+tasks/
+comments/
+attachments/
+notifications/
+activity/
+
+## API conventions
+
+Prefix:
+
+/api/v1
+
+### Authentication and profile
+
+GET /users/me
+
+PATCH /users/me
+
+### Workspaces
+
+GET /workspaces
+
+POST /workspaces
+
+GET /workspaces/:workspaceId
+
+PATCH /workspaces/:workspaceId
+
+DELETE /workspaces/:workspaceId
+
+GET /workspaces/:workspaceId/members
+
+POST /workspaces/:workspaceId/invitations
+
+DELETE /workspaces/:workspaceId/members/:memberId
+
+### Invitations
+
+GET /invitations
+
+POST /invitations/:token/accept
+
+POST /invitations/:token/reject
+
+### Projects
+
+GET /projects
+
+POST /projects
+
+GET /projects/:projectId
+
+PATCH /projects/:projectId
+
+DELETE /projects/:projectId
+
+### Boards
+
+GET /projects/:projectId/boards
+
+POST /projects/:projectId/boards
+
+PATCH /boards/:boardId
+
+### Columns
+
+POST /boards/:boardId/columns
+
+PATCH /columns/:columnId
+
+DELETE /columns/:columnId
+
+PATCH /boards/:boardId/columns/reorder
+
+### Tasks
+
+GET /tasks
+
+POST /tasks
+
+GET /tasks/:taskId
+
+PATCH /tasks/:taskId
+
+DELETE /tasks/:taskId
+
+PATCH /tasks/:taskId/move
+
+PATCH /tasks/:taskId/assignees
+
+### Comments
+
+GET /tasks/:taskId/comments
+
+POST /tasks/:taskId/comments
+
+PATCH /comments/:commentId
+
+DELETE /comments/:commentId
+
+### Notifications
+
+GET /notifications
+
+PATCH /notifications/:notificationId/read
+
+PATCH /notifications/read-all
+
+### Activity
+
+GET /projects/:projectId/activity
+
+GET /workspaces/:workspaceId/activity
+
+These are baseline endpoint examples.
+
+Create the complete API contract and document every implemented endpoint.
+
+## Error handling
+
+Use consistent structured responses.
+
+Handle:
+
+- Validation failures.
+- Unauthorized requests.
+- Forbidden access.
+- Missing resources.
+- Conflicts.
+- Database failures.
+- Unexpected server errors.
+
+Never leak stack traces or internal details.
+
+# 16. AUTHORIZATION AND APPLICATION SECURITY
+
+Use Supabase Auth.
+
+The backend must independently verify user access tokens.
+
+Use a supported verification strategy, such as Supabase JWKS-based verification with an appropriate JWT library.
+
+Never merely decode tokens.
+
+## Permission enforcement
+
+Implement:
+
+- Authentication middleware.
+- Workspace membership middleware or equivalent authorization services.
+- Role checks.
+- Project membership checks.
+- Resource ownership checks.
+- Attachment authorization.
+- Comment permissions.
+- Invitation validation.
+
+Every protected operation must verify the appropriate workspace boundary.
+
+## Security requirements
+
+Implement:
+
+- Helmet.
+- Strict CORS.
+- Zod validation.
+- Rate limiting.
+- Secure token handling.
+- Safe upload validation.
+- Request size limits.
+- Structured logging.
+- Safe error responses.
+- Database constraints.
+- Secure secrets management.
+
+Protect against:
+
+- Broken access control.
+- IDOR.
+- Unauthorized workspace access.
+- Privilege escalation.
+- Malicious invitation links.
+- Unauthorized file access.
+- XSS.
+- CSRF where relevant.
+- Mass assignment.
+- Duplicate operations.
+
+## Storage security
+
+Use private buckets for sensitive attachments.
+
+Validate file:
+
+- Type.
+- Size.
+- Ownership.
+- Workspace access.
+- Resource association.
+
+Generate short-lived signed URLs for authorized downloads when appropriate.
+
+Never expose permanent private file URLs.
+
+# 17. FRONTEND APPLICATION DESIGN
+
+Create a polished productivity interface.
+
+## Main application layout
+
+Use:
+
+- Persistent workspace sidebar.
+- Contextual navigation.
+- Main content area.
+- User profile menu.
+- Notification access.
+- Search.
+- Workspace switcher.
+
+Keep the interface efficient.
+
+## Main navigation
+
+Include:
+
+- Overview.
+- My Tasks.
+- Projects.
+- Inbox or Notifications.
+- Workspace Members.
+- Settings.
+
+Project-specific navigation may include:
+
+- Overview.
+- Board.
+- List.
+- Calendar.
+- Activity.
+
+Only show views that are implemented.
+
+## Dashboard
+
+Build a meaningful workspace overview.
+
+Show:
+
+- Active projects.
+- Tasks assigned to the user.
+- Upcoming deadlines.
+- Overdue tasks.
+- Recent workspace activity.
+- Relevant project progress.
+
+Use genuine database data.
+
+Provide meaningful empty states.
+
+## Kanban board design
+
+The board must be the central product experience.
+
+Implement:
+
+- Clear column headers.
+- Task cards.
+- Priority indicators.
+- Assignee avatars.
+- Due-date indicators.
+- Label chips.
+- Task counts.
+- Add-task controls.
+- Drag-and-drop indicators.
+- Board filters.
+
+Keep cards compact and readable.
+
+Avoid unnecessary card decoration.
+
+## Task dialog or details panel
+
+Build a well-organized interface.
+
+Separate task information into meaningful sections.
+
+Do not place every field in one enormous form.
+
+Support editing without unnecessary page navigation.
+
+## Responsive design
+
+Desktop:
+
+- Full workspace sidebar.
+- Multi-column Kanban layout.
+- Efficient task details panel.
+
+Tablet:
+
+- Collapsible navigation.
+- Horizontally scrollable board.
+- Adapted task dialogs.
+
+Mobile:
+
+- Mobile navigation.
+- Readable task cards.
+- Accessible task details.
+- Touch-friendly controls.
+- Horizontal board scrolling or a suitable mobile board alternative.
+
+Test:
+
+- 375px.
+- 390px.
+- 768px.
+- 1024px.
+- 1440px.
+- 1920px.
+
+No horizontal overflow outside intentionally scrollable board areas.
+
+# 18. FRONTEND ENGINEERING
+
+Use feature-based organization.
+
+Examples:
+
+features/auth/
+features/workspaces/
+features/projects/
+features/tasks/
+features/boards/
+features/comments/
+features/notifications/
+
+Create:
+
+- Typed API client.
+- Query hooks.
+- Mutation hooks.
+- Form schemas.
+- UI components.
+- Shared types.
+
+Use TanStack Query for server state.
+
+Use React Hook Form and Zod for form validation.
+
+Use Zustand only for genuinely shared client-side state.
+
+Avoid duplicating server data in unnecessary global stores.
+
+Implement:
+
+- Loading states.
+- Error boundaries.
+- Empty states.
+- Toast feedback.
+- Confirmation dialogs.
+- Optimistic updates with rollback.
+- Accessible dialogs.
+- Keyboard navigation.
+- Skeleton loading.
+
+# 19. REAL-TIME ARCHITECTURE AND DEPLOYMENT COMPATIBILITY
+
+This section is mandatory.
+
+The frontend and backend will be hosted as separate Vercel projects.
+
+Do not implement the system around a persistent Express WebSocket server.
+
+## Deployment architecture
+
+Frontend:
+
+Next.js application on Vercel.
+
+Backend:
+
+Express API deployed as Vercel serverless functions.
+
+Database:
+
+Supabase PostgreSQL.
+
+Authentication:
+
+Supabase Auth.
+
+Realtime:
+
+Supabase Realtime.
+
+Storage:
+
+Supabase Storage.
+
+## Real-time flow
+
+1. User performs an action.
+2. Frontend sends an authenticated REST request.
+3. Express verifies authentication.
+4. Express checks workspace and resource permissions.
+5. Business logic executes.
+6. PostgreSQL transaction commits.
+7. The database change is published through the configured Realtime mechanism.
+8. Authorized clients receive the event.
+9. TanStack Query updates or invalidates relevant data.
+10. The UI reflects the committed change.
+
+## Important constraints
+
+- No permanent WebSocket server hosted inside a Vercel function.
+- No reliance on process memory for subscriptions.
+- No in-memory event history.
+- No frontend-only persistence.
+- No unverified event broadcasts.
+- No unrestricted public channels.
+
+Test real-time updates using two different authenticated user sessions.
+
+Confirm that unauthorized workspace members cannot receive private updates.
+
+# 20. VERCEL DEPLOYMENT — COMPLETELY SEPARATE
+
+The frontend and backend must be independently deployable.
+
+## Frontend Vercel project
+
+Root directory:
+
+frontend/
+
+Framework:
+
+Next.js.
+
+Example:
+
+https://your-project-manager.vercel.app
+
+Environment variables:
+
+NEXT_PUBLIC_API_URL=
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+
+## Backend Vercel project
+
+Root directory:
+
+backend/
+
+Framework:
+
+Node.js serverless functions using Express.
+
+Example:
+
+https://your-project-manager-api.vercel.app
+
+Create:
+
+src/app.ts
+src/server.ts
+api/index.ts
+
+Production:
+
+Export the Express app through the Vercel serverless entry point.
+
+Local development:
+
+Use a separate server listener.
+
+Never call app.listen() inside the production serverless handler.
+
+Verify the Vercel routing configuration against current platform documentation.
+
+## CORS
+
+Configure explicit approved frontend origins.
+
+Support:
+
+- localhost development.
+- Production frontend.
+- Approved preview deployments.
+
+Do not use unrestricted wildcard CORS.
+
+## Database connections
+
+Use an appropriate Supabase connection pooler for serverless queries.
+
+Use direct connections for migrations where appropriate.
+
+Do not execute migrations during normal requests.
+
+## Environment variables
+
+Frontend:
+
+- NEXT_PUBLIC_API_URL
+- NEXT_PUBLIC_SUPABASE_URL
+- NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+Backend:
+
+- DATABASE_URL
+- DIRECT_URL
+- SUPABASE_URL
+- SUPABASE_ANON_KEY
+- SUPABASE_SERVICE_ROLE_KEY
+- FRONTEND_URL
+- NODE_ENV
+
+Include only the variables actually required by the selected implementation.
+
+Never expose secret credentials to the frontend.
+
+# 21. TESTING STRATEGY
+
+Use:
+
+Backend:
+- Vitest.
+- Supertest.
+
+Frontend:
+- Vitest.
+- React Testing Library.
+- Playwright.
+
+## Backend test cases
+
+- Registration.
+- Login.
+- Workspace creation.
+- Workspace membership.
+- Role permissions.
+- Invitation acceptance.
+- Project creation.
+- Task creation.
+- Task assignment.
+- Task movement.
+- Comment creation.
+- Notification creation.
+- Attachment permissions.
+- Cross-workspace access rejection.
+- Unauthorized access.
+- Invalid input.
+- Duplicate requests.
+- Database failures.
+
+## Frontend test cases
+
+- Authentication pages.
+- Workspace switching.
+- Project creation.
+- Board rendering.
+- Task creation.
+- Task editing.
+- Drag-and-drop.
+- Comments.
+- Notification center.
+- Responsive navigation.
+- Loading and error states.
+
+## Mandatory end-to-end workflow
+
+1. Register User A.
+2. Create a workspace.
+3. Invite User B.
+4. User B accepts the invitation.
+5. User A creates a project.
+6. User A creates a board.
+7. User A creates tasks.
+8. User A assigns a task to User B.
+9. User B receives a notification.
+10. User B updates the task.
+11. User A sees the update through real-time functionality.
+12. User B adds a comment.
+13. User A receives the comment update.
+14. Both users see the correct persisted task state.
+
+## Security test
+
+Create two separate workspaces.
+
+Attempt to access another workspace's projects, tasks, comments, notifications, and attachments using an unauthorized account.
+
+All unauthorized operations must be rejected.
+
+Do not declare real-time collaboration complete until the two-user test passes.
+
+# 22. DOCUMENTATION
+
+Create:
+
+README.md
+
+Include:
+
+- Product overview.
+- Features.
+- Technology stack.
+- Screenshots.
+- Architecture diagram.
+- Installation.
+- Environment setup.
+- Database migrations.
+- Authentication configuration.
+- Realtime setup.
+- Storage configuration.
+- Local development.
+- Testing.
+- API documentation.
+- Deployment guide.
+- Security architecture.
+
+Additional documentation:
+
+- docs/architecture.md
+- docs/database-design.md
+- docs/api-documentation.md
+- docs/realtime-architecture.md
+- docs/authorization-matrix.md
+- docs/deployment-guide.md
+- docs/security.md
+
+Provide a complete OpenAPI specification.
+
+# 23. IMPLEMENTATION WORKFLOW
+
+Work in controlled phases.
+
+PHASE 1 — Repository inspection.
+
+Inspect existing files, dependencies, configuration, and environment.
+
+PHASE 2 — Product planning.
+
+Define:
+
+- User journeys.
+- Permissions.
+- Page structure.
+- Database entities.
+- API contracts.
+- Realtime architecture.
+- Deployment architecture.
+
+PHASE 3 — Foundation.
+
+Create:
+
+- Next.js frontend.
+- Express backend.
+- TypeScript configuration.
+- Design system.
+- Prisma schema.
+- Database migrations.
+- Authentication.
+
+PHASE 4 — Workspace system.
+
+Implement:
+
+- Workspace creation.
+- Workspace switching.
+- Membership.
+- Invitations.
+- Roles.
+- Authorization.
+
+PHASE 5 — Project system.
+
+Implement:
+
+- Projects.
+- Project membership.
+- Project overview.
+- Boards.
+- Columns.
+
+PHASE 6 — Task system.
+
+Implement:
+
+- Task CRUD.
+- Assignees.
+- Priorities.
+- Labels.
+- Due dates.
+- Drag and drop.
+- Ordering.
+- Subtasks.
+
+PHASE 7 — Collaboration.
+
+Implement:
+
+- Comments.
+- Mentions.
+- Activity logs.
+- Attachments.
+- Notifications.
+
+PHASE 8 — Realtime.
+
+Implement and test Supabase Realtime with separate authenticated users.
+
+PHASE 9 — Frontend refinement.
+
+Improve usability, responsiveness, accessibility, loading states, and error states.
+
+PHASE 10 — Quality assurance.
+
+Run automated tests, production builds, and security checks.
+
+PHASE 11 — Deployment.
+
+Deploy frontend and backend as separate Vercel projects.
+
+Verify real production communication.
+
+PHASE 12 — Documentation.
+
+Complete README, API docs, architecture, and deployment documentation.
+
+Maintain a progress checklist throughout.
+
+# 24. DEFINITION OF DONE
+
+[ ] Registration and login work.
+
+[ ] User profiles work.
+
+[ ] Workspace creation works.
+
+[ ] Workspace switching works.
+
+[ ] Workspace invitations work.
+
+[ ] Roles and permissions work.
+
+[ ] Project creation works.
+
+[ ] Project management works.
+
+[ ] Kanban boards work.
+
+[ ] Column management works.
+
+[ ] Task creation works.
+
+[ ] Task assignment works.
+
+[ ] Drag and drop persists.
+
+[ ] Task priorities work.
+
+[ ] Due dates work.
+
+[ ] Comments work.
+
+[ ] Mentions work.
+
+[ ] File attachments work.
+
+[ ] Notifications work.
+
+[ ] Real-time updates work.
+
+[ ] Activity history works.
+
+[ ] Workspace isolation is verified.
+
+[ ] PostgreSQL migrations work.
+
+[ ] Authentication and authorization are secure.
+
+[ ] Responsive design works.
+
+[ ] API documentation exists.
+
+[ ] Automated tests pass.
+
+[ ] Frontend production build succeeds.
+
+[ ] Backend production deployment succeeds.
+
+[ ] Frontend and backend deploy independently.
+
+[ ] Production Realtime functionality is verified.
+
+[ ] README is complete.
+
+[ ] GitHub repository is ready.
+
+# FINAL EXECUTION DIRECTIVE
+
+Build a genuine collaborative project management product.
+
+The Kanban board, workspace system, permissions, and real-time collaboration must be fully functional.
+
+Do not substitute real functionality with frontend simulations.
+
+Do not sacrifice architecture or security to create more screens.
+
+Do not stop after building the dashboard.
+
+The completed application must demonstrate advanced full-stack development skills, including:
+
+- Authentication.
+- Relational database design.
+- REST API development.
+- Authorization.
+- Multi-user collaboration.
+- Real-time communication.
+- File management.
+- Responsive frontend engineering.
+- Independent cloud deployment.
+
+Start by inspecting the repository and presenting a clear implementation plan.
+
+Then implement the actual product incrementally.
+
+Verify every major workflow before declaring the project complete.
